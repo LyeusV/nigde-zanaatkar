@@ -81,13 +81,19 @@ function CraftsmanDetailPage() {
 
         {/* Blog Content */}
         {content && content.is_published && content.content_html && (
-          <div style={{ marginTop: '2rem', marginBottom: '2rem' }}>
+          //  border: '1px solid var(--border-color)', borderRadius: 'var(--radius)', padding: '1rem', textAlign: 'center', boxShadow: 'var(--shadow)'
+          <div
+
+            className='card'
+            style={{ marginTop: '2rem', marginBottom: '2rem', }}>
             {content.title && (
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', textAlign: 'center' }}>
+              <h2
+                className="card-body"
+                style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', textAlign: 'center' }}>
                 {content.title}
               </h2>
             )}
-            <div dangerouslySetInnerHTML={{ __html: content.content_html }} />
+            <div className="card-body" dangerouslySetInnerHTML={{ __html: content.content_html }} />
           </div>
         )}
 

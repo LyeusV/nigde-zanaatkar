@@ -27,7 +27,14 @@ const ContentModel = {
          is_published = EXCLUDED.is_published,
          updated_at = NOW()
        RETURNING *`,
-      [craftsman_id, title, JSON.stringify(content || {}), content_html || '', author_id, is_published]
+      [
+        craftsman_id, 
+        title || '', 
+        content ? JSON.stringify(content) : '{}', 
+        content_html || '', 
+        author_id, 
+        is_published === true || is_published === 'true'
+      ]
     );
     return rows[0];
   },

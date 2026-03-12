@@ -23,6 +23,24 @@ const auth = (req, res, next) => {
 };
 
 /**
+ * Optional authentication middleware
+ * Processes the token if provided, but does not block if missing or invalid.
+ */
+const optionalAuth = (req, res, next) => {
+  try {
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.split(' ')[1];
+      const decoded = jwt.verify(token, JWT_SECRET);
+      req.user = decoded;
+    }
+  } catch (err) {
+    // Ignore error, just proceed as unauthenticated
+  }
+  next();
+};
+
+/**
  * Role-based authorization middleware
  * Usage: authorize('admin')
  */
@@ -38,4 +56,4 @@ const authorize = (...roles) => {
   };
 };
 
-module.exports = { auth, authorize };
+module.exports = { auth, optionalAuth, authorize };

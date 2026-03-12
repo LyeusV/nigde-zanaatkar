@@ -1,9 +1,9 @@
 const router = require('express').Router();
 const ContentController = require('../controllers/content.controller');
-const { auth, authorize } = require('../middleware/auth');
+const { auth, optionalAuth, authorize } = require('../middleware/auth');
 
-// Public
-router.get('/craftsman/:craftsmanId', ContentController.getByCraftsman);
+// Public (with optional auth to allow admins to see unpublished content)
+router.get('/craftsman/:craftsmanId', optionalAuth, ContentController.getByCraftsman);
 
 // Admin
 router.put('/craftsman/:craftsmanId', auth, authorize('admin', 'editor'), ContentController.upsert);

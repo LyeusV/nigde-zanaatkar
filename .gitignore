@@ -1,6 +1,13 @@
 # Dependencies
 node_modules/
 
+dist/
+build/
+
+# Docker ve Veritabanı
+db_data/
+.docker/    
+
 # Environment
 .env
 .env.local

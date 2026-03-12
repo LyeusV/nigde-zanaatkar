@@ -83,7 +83,7 @@ function CraftsmanDetailPage() {
         {content && content.is_published && content.content_html && (
           <div style={{ marginTop: '2rem', marginBottom: '2rem' }}>
             {content.title && (
-              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem', textAlign: 'center' }}>
                 {content.title}
               </h2>
             )}

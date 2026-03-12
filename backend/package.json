@@ -4,7 +4,7 @@
   "description": "Niğde Zanaatkarlar Rehberi - Backend API",
   "main": "src/index.js",
   "scripts": {
-    "dev": "nodemon src/index.js",
+    "dev": "nodemon -L src/index.js",
     "start": "node src/index.js",
     "migrate": "node src/db/migrate.js",
     "seed": "node src/db/seed.js"

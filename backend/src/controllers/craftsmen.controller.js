@@ -41,6 +41,19 @@ const CraftsmenController = {
     }
   },
 
+  // GET /api/craftsmen/id/:id - Admin: ID ile zanaatkar
+  async getById(req, res, next) {
+    try {
+      const craftsman = await CraftsmanModel.findById(req.params.id);
+      if (!craftsman) {
+        return res.status(404).json({ error: 'Zanaatkar bulunamadı' });
+      }
+      res.json(craftsman);
+    } catch (err) {
+      next(err);
+    }
+  },
+
   // POST /api/craftsmen - Admin: yeni zanaatkar
   async create(req, res, next) {
     try {

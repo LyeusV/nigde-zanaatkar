@@ -5,6 +5,8 @@ import api from '../../api/axios';
 function CategoriesManagePage() {
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+
   const [form, setForm] = useState({ name: '', description: '', icon: '', image_url: '', is_active: true });
   const [editingId, setEditingId] = useState(null);
 
@@ -31,8 +33,7 @@ function CategoriesManagePage() {
         await api.post('/categories', form);
         toast.success('Kategori oluşturuldu');
       }
-      setForm({ name: '', description: '', icon: '', image_url: '', is_active: true });
-      setEditingId(null);
+      resetForm();
       loadCategories();
     } catch (err) {
       toast.error(err.response?.data?.error || 'Bir hata oluştu');
@@ -42,6 +43,7 @@ function CategoriesManagePage() {
   const handleEdit = (cat) => {
     setForm({ name: cat.name, description: cat.description || '', icon: cat.icon || '', image_url: cat.image_url || '', is_active: cat.is_active !== false });
     setEditingId(cat.id);
+    setShowForm(true);
   };
 
   const handleDelete = async (id) => {
@@ -55,54 +57,68 @@ function CategoriesManagePage() {
     }
   };
 
+  const resetForm = () => {
+    setForm({ name: '', description: '', icon: '', image_url: '', is_active: true });
+    setEditingId(null);
+    setShowForm(false);
+  };
+
   return (
     <div>
-      <h1 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '2rem' }}>Kategoriler</h1>
+      <div className="admin-header">
+        <h1 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Kategoriler</h1>
+        <button className="btn btn-primary" onClick={() => { resetForm(); setShowForm(!showForm); }}>
+          {showForm ? 'İptal' : '+ Yeni Zanaatkar'}
+        </button>
+      </div>
+
 
       {/* Form */}
-      <div className="card" style={{ marginBottom: '2rem' }}>
-        <div className="card-body">
-          <h2 style={{ marginBottom: '1rem' }}>{editingId ? 'Kategori Düzenle' : 'Yeni Kategori'}</h2>
-          <form onSubmit={handleSubmit}>
-            <div className="grid-2">
-              <div className="form-group">
-                <label>Kategori Adı *</label>
-                <input className="form-control" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+      {showForm && (
+        <div className="card" style={{ marginBottom: '2rem' }}>
+          <div className="card-body">
+            <h2 style={{ marginBottom: '1rem' }}>{editingId ? 'Kategori Düzenle' : 'Yeni Kategori'}</h2>
+            <form onSubmit={handleSubmit}>
+              <div className="grid-2">
+                <div className="form-group">
+                  <label>Kategori Adı *</label>
+                  <input className="form-control" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
+                </div>
+                <div className="form-group">
+                  <label>İkon (Emoji)</label>
+                  <input className="form-control" value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} placeholder="🔨" />
+                </div>
               </div>
               <div className="form-group">
-                <label>İkon (Emoji)</label>
-                <input className="form-control" value={form.icon} onChange={(e) => setForm({ ...form, icon: e.target.value })} placeholder="🔨" />
+                <label>Açıklama</label>
+                <textarea className="form-control" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} />
               </div>
-            </div>
-            <div className="form-group">
-              <label>Açıklama</label>
-              <textarea className="form-control" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={2} />
-            </div>
-            <div className="form-group">
-              <label>Görsel URL</label>
-              <input className="form-control" value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} />
-            </div>
-            <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem' }}>
-              <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-                <input
-                  type="checkbox"
-                  checked={form.is_active}
-                  onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
-                />
-                Kategori Aktif (Sitede Görünür)
-              </label>
-            </div>
-            <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button type="submit" className="btn btn-primary">{editingId ? 'Güncelle' : 'Ekle'}</button>
-              {editingId && (
-                <button type="button" className="btn btn-outline" onClick={() => { setEditingId(null); setForm({ name: '', description: '', icon: '', image_url: '', is_active: true }); }}>
-                  İptal
-                </button>
-              )}
-            </div>
-          </form>
+              <div className="form-group">
+                <label>Görsel URL</label>
+                <input className="form-control" value={form.image_url} onChange={(e) => setForm({ ...form, image_url: e.target.value })} />
+              </div>
+              <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={form.is_active}
+                    onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
+                  />
+                  Kategori Aktif (Sitede Görünür)
+                </label>
+              </div>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button type="submit" className="btn btn-primary">{editingId ? 'Güncelle' : 'Ekle'}</button>
+                {/* {editingId && (
+                  <button type="button" className="btn btn-outline" onClick={() => { setEditingId(null); setForm({ name: '', description: '', icon: '', image_url: '', is_active: true }); }}>
+                    İptal
+                  </button>
+                )} */}
+              </div>
+            </form>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* List */}
       <div className="card">

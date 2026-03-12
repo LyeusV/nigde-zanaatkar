@@ -7,6 +7,7 @@ router.get('/', CraftsmenController.getAll);
 router.get('/:slug', CraftsmenController.getBySlug);
 
 // Admin
+router.get('/id/:id', auth, authorize('admin', 'editor'), CraftsmenController.getById);
 router.post('/', auth, authorize('admin', 'editor'), CraftsmenController.create);
 router.put('/:id', auth, authorize('admin', 'editor'), CraftsmenController.update);
 router.delete('/:id', auth, authorize('admin'), CraftsmenController.delete);

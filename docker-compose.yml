@@ -40,6 +40,7 @@ services:
     volumes:
       - ./backend/src:/app/src
       - uploads:/app/uploads
+    command: npm run dev
     depends_on:
       db:
         condition: service_healthy
@@ -60,6 +61,7 @@ services:
       - ./frontend/public:/app/public
     depends_on:
       - backend
+    command: npm run dev
 
   nginx:
     image: nginx:alpine

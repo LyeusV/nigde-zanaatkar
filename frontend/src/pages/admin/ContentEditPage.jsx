@@ -8,7 +8,7 @@ function ContentEditPage() {
   const { craftsmanId } = useParams();
   const [craftsman, setCraftsman] = useState(null);
   const [loading, setLoading] = useState(true);
-  
+
   const [form, setForm] = useState({ title: '', is_published: false });
   const [editorData, setEditorData] = useState({ json: {}, html: '' });
 
@@ -17,12 +17,12 @@ function ContentEditPage() {
   const loadData = async () => {
     try {
       const [craftsmanRes, contentRes] = await Promise.all([
-        api.get(`/craftsmen/${craftsmanId}`).catch(() => ({ data: null })),
+        api.get(`/craftsmen/id/${craftsmanId}`).catch(() => ({ data: null })),
         api.get(`/content/craftsman/${craftsmanId}`),
       ]);
-      
+
       if (craftsmanRes.data) setCraftsman(craftsmanRes.data);
-      
+
       const content = contentRes.data;
       if (content && Object.keys(content).length > 0) {
         setForm({ title: content.title || '', is_published: content.is_published || false });

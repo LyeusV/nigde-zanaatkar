@@ -44,12 +44,12 @@ const CraftsmenController = {
   // POST /api/craftsmen - Admin: yeni zanaatkar
   async create(req, res, next) {
     try {
-      const { name, ...rest } = req.body;
+      const { name, is_active, ...rest } = req.body;
       if (!name) {
         return res.status(400).json({ error: 'Zanaatkar adı gerekli' });
       }
       const slug = slugify(name, { lower: true, strict: true });
-      const craftsman = await CraftsmanModel.create({ name, slug, ...rest });
+      const craftsman = await CraftsmanModel.create({ name, slug, is_active, ...rest });
       res.status(201).json(craftsman);
     } catch (err) {
       next(err);
@@ -59,9 +59,9 @@ const CraftsmenController = {
   // PUT /api/craftsmen/:id - Admin: güncelle
   async update(req, res, next) {
     try {
-      const { name, ...rest } = req.body;
+      const { name, is_active, ...rest } = req.body;
       const slug = name ? slugify(name, { lower: true, strict: true }) : undefined;
-      const craftsman = await CraftsmanModel.update(req.params.id, { name, slug, ...rest });
+      const craftsman = await CraftsmanModel.update(req.params.id, { name, slug, is_active, ...rest });
       if (!craftsman) {
         return res.status(404).json({ error: 'Zanaatkar bulunamadı' });
       }

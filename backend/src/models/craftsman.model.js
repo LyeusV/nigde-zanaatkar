@@ -58,16 +58,16 @@ const CraftsmanModel = {
     const {
       category_id, name, slug, title, profile_image,
       phone, whatsapp, address, city, website, map_url,
-      social_media, sort_order = 0
+      social_media, is_active = true, sort_order = 0
     } = data;
 
     const { rows } = await pool.query(
       `INSERT INTO craftsmen (category_id, name, slug, title, profile_image,
-        phone, whatsapp, address, city, website, map_url, social_media, sort_order)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,
+        phone, whatsapp, address, city, website, map_url, social_media, is_active, sort_order)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) RETURNING *`,
       [category_id, name, slug, title, profile_image,
        phone, whatsapp, address, city || 'Niğde', website, map_url,
-       JSON.stringify(social_media || {}), sort_order]
+       JSON.stringify(social_media || {}), is_active, sort_order]
     );
     return rows[0];
   },

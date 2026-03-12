@@ -10,7 +10,7 @@ import api from '../../api/axios';
 function CraftsmanDetailPage() {
   const { categorySlug, craftsmanSlug } = useParams();
   const [craftsman, setCraftsman] = useState(null);
-  const [contents, setContents] = useState([]);
+  const [content, setContent] = useState(null);
   const [media, setMedia] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,12 +23,12 @@ function CraftsmanDetailPage() {
       const { data: craftsmanData } = await api.get(`/craftsmen/${craftsmanSlug}`);
       setCraftsman(craftsmanData);
 
-      const [contentsRes, mediaRes] = await Promise.all([
+      const [contentRes, mediaRes] = await Promise.all([
         api.get(`/content/craftsman/${craftsmanData.id}`),
         api.get('/media', { params: { craftsman_id: craftsmanData.id } }),
       ]);
 
-      setContents(contentsRes.data);
+      setContent(contentRes.data && Object.keys(contentRes.data).length > 0 ? contentRes.data : null);
       setMedia(mediaRes.data);
     } catch (err) {
       console.error('Failed to load craftsman:', err);
@@ -79,25 +79,15 @@ function CraftsmanDetailPage() {
           </div>
         </div>
 
-        {/* Blog Contents */}
-        {contents.length > 0 && (
-          <div style={{ marginTop: '2rem' }}>
-            {contents.map((content) => (
-              <article key={content.id} style={{ marginBottom: '2rem' }}>
-                {content.title && (
-                  <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>
-                    {content.title}
-                  </h2>
-                )}
-                {content.content_html && (
-                  <div dangerouslySetInnerHTML={{ __html: content.content_html }} />
-                )}
-                <div style={{ fontSize: '0.8rem', color: '#9ca3af', marginTop: '0.5rem' }}>
-                  {content.author_name && `Yazar: ${content.author_name} · `}
-                  {new Date(content.created_at).toLocaleDateString('tr-TR')}
-                </div>
-              </article>
-            ))}
+        {/* Blog Content */}
+        {content && content.content_html && (
+          <div style={{ marginTop: '2rem', marginBottom: '2rem' }}>
+            {content.title && (
+              <h2 style={{ fontSize: '1.5rem', fontWeight: 700, marginBottom: '1rem' }}>
+                {content.title}
+              </h2>
+            )}
+            <div dangerouslySetInnerHTML={{ __html: content.content_html }} />
           </div>
         )}
 

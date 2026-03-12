@@ -19,11 +19,11 @@ const CategoryModel = {
     return rows[0];
   },
 
-  async create({ name, slug, description, icon, image_url, sort_order = 0 }) {
+  async create({ name, slug, description, icon, image_url, is_active = true, sort_order = 0 }) {
     const { rows } = await pool.query(
-      `INSERT INTO categories (name, slug, description, icon, image_url, sort_order)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING *`,
-      [name, slug, description, icon, image_url, sort_order]
+      `INSERT INTO categories (name, slug, description, icon, image_url, is_active, sort_order)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
+      [name, slug, description, icon, image_url, is_active, sort_order]
     );
     return rows[0];
   },

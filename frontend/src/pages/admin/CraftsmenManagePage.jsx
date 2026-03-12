@@ -11,7 +11,7 @@ function CraftsmenManagePage() {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState({
     name: '', category_id: '', title: '', phone: '', whatsapp: '',
-    address: '', city: 'Niğde', website: '', profile_image: '',
+    address: '', city: 'Niğde', website: '', profile_image: '', is_active: true
   });
 
   useEffect(() => { loadData(); }, []);
@@ -53,6 +53,7 @@ function CraftsmenManagePage() {
       name: c.name, category_id: c.category_id || '', title: c.title || '',
       phone: c.phone || '', whatsapp: c.whatsapp || '', address: c.address || '',
       city: c.city || 'Niğde', website: c.website || '', profile_image: c.profile_image || '',
+      is_active: c.is_active !== false
     });
     setEditingId(c.id);
     setShowForm(true);
@@ -70,7 +71,7 @@ function CraftsmenManagePage() {
   };
 
   const resetForm = () => {
-    setForm({ name: '', category_id: '', title: '', phone: '', whatsapp: '', address: '', city: 'Niğde', website: '', profile_image: '' });
+    setForm({ name: '', category_id: '', title: '', phone: '', whatsapp: '', address: '', city: 'Niğde', website: '', profile_image: '', is_active: true });
     setEditingId(null);
     setShowForm(false);
   };
@@ -130,6 +131,16 @@ function CraftsmenManagePage() {
                 <label>Adres</label>
                 <textarea className="form-control" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} rows={2} />
               </div>
+              <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center', marginBottom: '1.5rem' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={form.is_active}
+                    onChange={(e) => setForm({ ...form, is_active: e.target.checked })}
+                  />
+                  Zanaatkar Aktif (Sitede Görünür)
+                </label>
+              </div>
               <button type="submit" className="btn btn-primary">{editingId ? 'Güncelle' : 'Ekle'}</button>
             </form>
           </div>
@@ -151,6 +162,13 @@ function CraftsmenManagePage() {
                     ({c.category_name})
                   </span>
                 )}
+                <span style={{
+                  marginLeft: '0.5rem', fontSize: '0.75rem', padding: '2px 8px', borderRadius: '12px',
+                  background: c.is_active ? '#dcfce7' : '#fee2e2',
+                  color: c.is_active ? '#166534' : '#991b1b',
+                }}>
+                  {c.is_active ? 'Aktif' : 'Pasif'}
+                </span>
               </div>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <Link to={`/admin/icerik/${c.id}`} className="btn btn-sm btn-secondary">İçerik</Link>

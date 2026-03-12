@@ -8,43 +8,26 @@ const ContentModel = {
       LEFT JOIN users u ON cc.author_id = u.id
       WHERE cc.craftsman_id = $1`;
     if (publishedOnly) query += ' AND cc.is_published = true';
-    query += ' ORDER BY cc.sort_order ASC, cc.created_at DESC';
 
     const { rows } = await pool.query(query, [craftsmanId]);
-    return rows;
+    return rows[0] || null;
   },
 
-  async findById(id) {
-    const { rows } = await pool.query(
-      `SELECT cc.*, u.username as author_name
-       FROM craftsman_contents cc
-       LEFT JOIN users u ON cc.author_id = u.id
-       WHERE cc.id = $1`,
-      [id]
-    );
-    return rows[0];
-  },
-
-  async create({ craftsman_id, title, content, content_html, author_id, is_published = false, sort_order = 0 }) {
+  async upsert({ craftsman_id, title, content, content_html, author_id, is_published = false }) {
+    // ON CONFLICT DO UPDATE ile 1:1 ilişkiyi garanti ediyoruz
     const { rows } = await pool.query(
       `INSERT INTO craftsman_contents (craftsman_id, title, content, content_html, author_id, is_published, sort_order)
-       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
-      [craftsman_id, title, JSON.stringify(content || {}), content_html || '', author_id, is_published, sort_order]
-    );
-    return rows[0];
-  },
-
-  async update(id, { title, content, content_html, is_published, sort_order }) {
-    const { rows } = await pool.query(
-      `UPDATE craftsman_contents SET
-         title = COALESCE($1, title),
-         content = COALESCE($2, content),
-         content_html = COALESCE($3, content_html),
-         is_published = COALESCE($4, is_published),
-         sort_order = COALESCE($5, sort_order),
+       VALUES ($1, $2, $3, $4, $5, $6, 0)
+       ON CONFLICT (craftsman_id)
+       DO UPDATE SET
+         title = EXCLUDED.title,
+         content = EXCLUDED.content,
+         content_html = EXCLUDED.content_html,
+         author_id = EXCLUDED.author_id,
+         is_published = EXCLUDED.is_published,
          updated_at = NOW()
-       WHERE id = $6 RETURNING *`,
-      [title, content ? JSON.stringify(content) : null, content_html, is_published, sort_order, id]
+       RETURNING *`,
+      [craftsman_id, title, JSON.stringify(content || {}), content_html || '', author_id, is_published]
     );
     return rows[0];
   },

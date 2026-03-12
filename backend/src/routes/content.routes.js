@@ -4,11 +4,9 @@ const { auth, authorize } = require('../middleware/auth');
 
 // Public
 router.get('/craftsman/:craftsmanId', ContentController.getByCraftsman);
-router.get('/:id', ContentController.getById);
 
 // Admin
-router.post('/', auth, authorize('admin', 'editor'), ContentController.create);
-router.put('/:id', auth, authorize('admin', 'editor'), ContentController.update);
+router.put('/craftsman/:craftsmanId', auth, authorize('admin', 'editor'), ContentController.upsert);
 router.delete('/:id', auth, authorize('admin'), ContentController.delete);
 
 module.exports = router;

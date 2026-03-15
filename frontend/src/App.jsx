@@ -13,12 +13,10 @@ import CraftsmanDetailPage from './pages/public/CraftsmanDetailPage';
 // Admin Pages
 import LoginPage from './pages/admin/LoginPage';
 import DashboardPage from './pages/admin/DashboardPage';
-import SettingsPage from './pages/admin/SettingsPage';
 import CategoriesManagePage from './pages/admin/CategoriesManagePage';
 import CraftsmenManagePage from './pages/admin/CraftsmenManagePage';
 import ContentEditPage from './pages/admin/ContentEditPage';
 import MediaManagePage from './pages/admin/MediaManagePage';
-import PagesManagePage from './pages/admin/PagesManagePage';
 
 // Route Guards
 import AdminRoutes from './routes/AdminRoutes';
@@ -39,12 +37,10 @@ function App() {
       <Route path="/admin/login" element={<LoginPage />} />
       <Route path="/admin" element={<AdminRoutes />}>
         <Route index element={<DashboardPage />} />
-        <Route path="ayarlar" element={<SettingsPage />} />
         <Route path="kategoriler" element={<CategoriesManagePage />} />
         <Route path="zanaatkarlar" element={<CraftsmenManagePage />} />
         <Route path="icerik/:craftsmanId" element={<ContentEditPage />} />
         <Route path="medya" element={<MediaManagePage />} />
-        <Route path="sayfalar" element={<PagesManagePage />} />
       </Route>
     </Routes>
   );

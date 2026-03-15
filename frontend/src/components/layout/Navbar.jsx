@@ -2,70 +2,85 @@ import { Link, NavLink } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 
 function Navbar() {
-  const { siteName, siteLogo } = useTheme();
+  const { siteName, siteLogo, themeMode, toggleTheme } = useTheme();
 
   return (
-    <nav className="navbar" style={{ background: 'var(--navbar-bg)' }}>
+    <nav className="navbar">
       <div className="container" style={{
         display: 'flex',
         justifyContent: 'space-between',
         alignItems: 'center',
-        height: '70px',
+        height: '80px',
       }}>
         <Link to="/" className="navbar-brand" style={{
           display: 'flex',
           alignItems: 'center',
-          gap: '0.75rem',
-          color: '#fff',
-          fontSize: '1.25rem',
-          fontWeight: 700,
+          gap: '1rem',
+          color: 'var(--text-color)',
+          fontSize: '1.4rem',
+          fontWeight: 800,
+          fontFamily: 'var(--font-heading)',
+          letterSpacing: '-0.02em',
         }}>
-          {siteLogo && (
+          {/* {siteLogo && (
             <img
               src={siteLogo}
               alt={siteName}
-              style={{ height: '40px', width: 'auto' }}
+              style={{ height: '44px', width: 'auto', borderRadius: '8px' }}
             />
-          )}
-          <span>{siteName}</span>
+          )} */}
+          <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span>
         </Link>
 
         <div className="navbar-links" style={{
           display: 'flex',
-          gap: '2rem',
+          gap: '2.5rem',
           alignItems: 'center',
         }}>
           <NavLink
             to="/"
             end
-            style={({ isActive }) => ({
-              color: isActive ? 'var(--accent-color)' : 'rgba(255,255,255,0.8)',
-              fontWeight: isActive ? 600 : 400,
-              transition: 'var(--transition)',
-            })}
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
             Ana Sayfa
           </NavLink>
           <NavLink
             to="/hakkimizda"
-            style={({ isActive }) => ({
-              color: isActive ? 'var(--accent-color)' : 'rgba(255,255,255,0.8)',
-              fontWeight: isActive ? 600 : 400,
-              transition: 'var(--transition)',
-            })}
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
             Hakkımızda
           </NavLink>
           <NavLink
             to="/zanaatkarlar"
-            style={({ isActive }) => ({
-              color: isActive ? 'var(--accent-color)' : 'rgba(255,255,255,0.8)',
-              fontWeight: isActive ? 600 : 400,
-              transition: 'var(--transition)',
-            })}
+            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
             Zanaatkarlar
           </NavLink>
+
+          <button
+            onClick={toggleTheme}
+            className="btn-icon"
+            aria-label="Toggle Theme"
+            style={{ marginLeft: '1rem', background: 'transparent', border: 'none' }}
+          >
+            {themeMode === 'light' ? (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--text-color)' }}>
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            ) : (
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--text-color)' }}>
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            )}
+          </button>
         </div>
       </div>
     </nav>
@@ -73,3 +88,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

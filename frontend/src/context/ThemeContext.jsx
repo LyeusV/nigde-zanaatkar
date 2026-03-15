@@ -1,61 +1,62 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import api from '../api/axios';
+import { siteConfig } from '../utils/config';
 
 const ThemeContext = createContext();
 
 export function ThemeProvider({ children }) {
-  const [settings, setSettings] = useState(null);
+  const [themeMode, setThemeMode] = useState('light');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchSettings();
+    // Initialize theme from localStorage or system preference
+    const savedTheme = localStorage.getItem('nzr_theme');
+    if (savedTheme) {
+      setThemeMode(savedTheme);
+      applyThemeMode(savedTheme);
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = prefersDark ? 'dark' : 'light';
+      setThemeMode(initialTheme);
+      applyThemeMode(initialTheme);
+    }
+    setLoading(false);
   }, []);
 
-  const fetchSettings = async () => {
-    try {
-      const { data } = await api.get('/settings');
-      setSettings(data);
-      applyTheme(data.theme || {});
-    } catch (err) {
-      console.error('Failed to load settings:', err);
-    } finally {
-      setLoading(false);
+  const applyThemeMode = (mode) => {
+    const root = document.documentElement;
+    if (mode === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
     }
   };
 
-  const applyTheme = (theme) => {
-    const root = document.documentElement;
-    if (theme.primary_color) root.style.setProperty('--primary-color', theme.primary_color);
-    if (theme.secondary_color) root.style.setProperty('--secondary-color', theme.secondary_color);
-    if (theme.accent_color) root.style.setProperty('--accent-color', theme.accent_color);
-    if (theme.bg_color) root.style.setProperty('--bg-color', theme.bg_color);
-    if (theme.text_color) root.style.setProperty('--text-color', theme.text_color);
-    if (theme.navbar_bg) root.style.setProperty('--navbar-bg', theme.navbar_bg);
-    if (theme.footer_bg) root.style.setProperty('--footer-bg', theme.footer_bg);
+  const toggleTheme = () => {
+    const newMode = themeMode === 'light' ? 'dark' : 'light';
+    setThemeMode(newMode);
+    localStorage.setItem('nzr_theme', newMode);
+    applyThemeMode(newMode);
   };
 
-  const refreshSettings = async () => {
-    await fetchSettings();
-  };
-
+  // Helper for components that might still look for settings
   const getSetting = (group, key) => {
-    if (!settings || !settings[group]) return '';
-    return settings[group][key] || '';
+    if (!siteConfig[group]) return '';
+    return siteConfig[group][key] || '';
   };
 
-  const siteName = getSetting('general', 'site_name') || 'Niğde Zanaatkarlar Rehberi';
-  const siteLogo = getSetting('general', 'site_logo');
-  const siteDescription = getSetting('general', 'site_description');
+  const siteName = siteConfig.general.site_name;
+  const siteLogo = siteConfig.general.site_logo;
+  const siteDescription = siteConfig.general.site_description;
 
   return (
     <ThemeContext.Provider value={{
-      settings,
+      themeMode,
+      toggleTheme,
       loading,
       getSetting,
       siteName,
       siteLogo,
       siteDescription,
-      refreshSettings,
     }}>
       {children}
     </ThemeContext.Provider>

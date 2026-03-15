@@ -5,12 +5,10 @@ const cors = require('cors');
 
 // Route imports
 const authRoutes = require('./routes/auth.routes');
-const settingsRoutes = require('./routes/settings.routes');
 const categoriesRoutes = require('./routes/categories.routes');
 const craftsmenRoutes = require('./routes/craftsmen.routes');
 const contentRoutes = require('./routes/content.routes');
 const mediaRoutes = require('./routes/media.routes');
-const pagesRoutes = require('./routes/pages.routes');
 
 // Middleware imports
 const errorHandler = require('./middleware/errorHandler');
@@ -31,12 +29,10 @@ app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 // ---- Routes ----
 app.use('/api/auth', authRoutes);
-app.use('/api/settings', settingsRoutes);
 app.use('/api/categories', categoriesRoutes);
 app.use('/api/craftsmen', craftsmenRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/media', mediaRoutes);
-app.use('/api/pages', pagesRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

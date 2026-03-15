@@ -2,19 +2,17 @@ import { useState, useEffect } from 'react';
 import api from '../../api/axios';
 
 function DashboardPage() {
-  const [stats, setStats] = useState({ categories: 0, craftsmen: 0, media: 0, pages: 0 });
+  const [stats, setStats] = useState({ categories: 0, craftsmen: 0, media: 0 });
 
   useEffect(() => {
     Promise.all([
       api.get('/categories'),
-      api.get('/craftsmen'),
-      api.get('/pages'),
+      api.get('/craftsmen')
     ])
-      .then(([catRes, craftRes, pageRes]) => {
+      .then(([catRes, craftRes]) => {
         setStats({
           categories: catRes.data.length,
-          craftsmen: craftRes.data.length,
-          pages: pageRes.data.length,
+          craftsmen: craftRes.data.length
         });
       })
       .catch(console.error);
@@ -22,8 +20,7 @@ function DashboardPage() {
 
   const cards = [
     { label: 'Kategoriler', value: stats.categories, emoji: '📂', color: '#3b82f6' },
-    { label: 'Zanaatkarlar', value: stats.craftsmen, emoji: '👤', color: '#8b5cf6' },
-    { label: 'Sayfalar', value: stats.pages, emoji: '📄', color: '#f59e0b' },
+    { label: 'Zanaatkarlar', value: stats.craftsmen, emoji: '👤', color: '#8b5cf6' }
   ];
 
   return (

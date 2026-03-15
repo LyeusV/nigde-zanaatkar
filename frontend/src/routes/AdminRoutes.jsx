@@ -27,12 +27,6 @@ function AdminRoutes() {
           <NavLink to="/admin/medya" className={({ isActive }) => isActive ? 'active' : ''}>
             <FaImage /> Medya
           </NavLink>
-          <NavLink to="/admin/sayfalar" className={({ isActive }) => isActive ? 'active' : ''}>
-            <FaFileAlt /> Sayfalar
-          </NavLink>
-          <NavLink to="/admin/ayarlar" className={({ isActive }) => isActive ? 'active' : ''}>
-            <FaCog /> Ayarlar
-          </NavLink>
         </nav>
         <div style={{ marginTop: 'auto', paddingTop: '2rem' }}>
           <div style={{ fontSize: '0.85rem', opacity: 0.5, marginBottom: '0.5rem' }}>

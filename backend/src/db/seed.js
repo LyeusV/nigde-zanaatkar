@@ -9,10 +9,10 @@ async function seed() {
     console.log('🌱 Seeding database...');
 
     // ---- Admin User ----
-    const passwordHash = await bcrypt.hash('admin123', 10);
+    const passwordHash = await bcrypt.hash('N.cFHx9A!NmWMu7', 10);
     await client.query(`
       INSERT INTO users (username, email, password_hash, role)
-      VALUES ('admin', 'admin@nzr.lyeusv.com', $1, 'admin')
+      VALUES ('admin', 'admin@z-nigde.agorasylwia.com', $1, 'admin')
       ON CONFLICT (username) DO NOTHING
     `, [passwordHash]);
 

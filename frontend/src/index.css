@@ -663,6 +663,11 @@ ol {
     margin-left: 0 !important;
     padding: 1rem !important;
   }
+
+  .craftsmen-mobile {
+    flex-direction: column;
+  }
+
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {

@@ -59,7 +59,7 @@ services:
     container_name: nzr-nginx-prod
     restart: always
     ports:
-      - "8080:80" # Konteyner 8080 portundan dışarı açılıyor
+      - "8085:80" # Konteyner 8080 portundan dışarı açılıyor
     volumes:
       - ./nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
       - uploads_prod:/usr/share/nginx/uploads:ro

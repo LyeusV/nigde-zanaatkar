@@ -35,3 +35,6 @@
 - [ ] `docker-compose -f docker-compose.prod.yml up -d`
 - [ ] Güvenlik kontrolleri (rate limiting, input validation, XSS)
 - [ ] Yedekleme stratejisi (PostgreSQL dump)
+
+
+### #1e293b, #6d342d, #d4a373 

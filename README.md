@@ -48,3 +48,5 @@ cd frontend && npm install && npm run dev
 - [Yapılacaklar](docs/TODO.md)
 - [AI Rehberi](docs/AI_GUIDE.md)
 - [Deployment](docs/DEPLOYMENT.md)
+
+docker compose -f docker-compose.prod.yml up -d --build

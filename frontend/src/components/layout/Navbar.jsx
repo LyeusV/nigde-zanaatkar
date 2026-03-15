@@ -24,47 +24,53 @@ function Navbar() {
         <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-start' }}>
           <Link to="/" className="navbar-brand" style={{
             display: 'flex',
-            alignItems: 'center',
-            gap: '1rem',
+            flexDirection: 'column',
+            alignItems: 'start',
+            // gap: '1rem',
             color: 'var(--text-color)',
             fontSize: '1.4rem',
             fontWeight: 800,
             fontFamily: 'var(--font-heading)',
             letterSpacing: '-0.02em',
+            lineHeight: '1.2',
           }}>
-            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span>
+            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span> */}
+            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span>
+            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span>
           </Link>
         </div>
 
-        <div className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`} style={{
-          flex: 100,
-          display: 'flex',
-          gap: '2.5rem',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-        }}>
-          <NavLink
-            to="/"
-            end
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            <span className='nav-link-text'>Ana Sayfa</span>
-          </NavLink>
-          <NavLink
-            to="/hakkimizda"
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            <span className='nav-link-text'>Hakkımızda</span>
-          </NavLink>
-          <NavLink
-            to="/zanaatkarlar"
-            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
-          >
-            <span className='nav-link-text'>Zanaatkarlar</span>
-          </NavLink>
-        </div>
+
 
         <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem' }}>
+          <div className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`} style={{
+            flex: 1,
+            display: 'flex',
+            gap: '2.5rem',
+            alignItems: 'center',
+            justifyContent: 'flex-end',
+          }}>
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            >
+              <span className='nav-link-text'>Ana Sayfa</span>
+            </NavLink>
+            <NavLink
+              to="/hakkimizda"
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            >
+              <span className='nav-link-text'>Hakkımızda</span>
+            </NavLink>
+            <NavLink
+              to="/zanaatkarlar"
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            >
+              <span className='nav-link-text'>Zanaatkarlar</span>
+            </NavLink>
+          </div>
+
           <button
             onClick={toggleTheme}
             className="btn-icon theme-btn"
@@ -109,7 +115,10 @@ function Navbar() {
               </svg>
             )}
           </button>
+
         </div>
+
+
       </div>
     </nav>
   );

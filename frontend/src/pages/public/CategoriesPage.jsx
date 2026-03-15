@@ -6,37 +6,120 @@ import api from '../../api/axios';
 
 function CategoriesPage() {
   const [categories, setCategories] = useState([]);
+  const [craftsmen, setCraftsmen] = useState([]);
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/categories')
-      .then(({ data }) => setCategories(data))
+    Promise.all([
+      api.get('/categories'),
+      api.get('/craftsmen')
+    ])
+      .then(([catRes, craftRes]) => {
+        setCategories(catRes.data);
+        setCraftsmen(craftRes.data);
+      })
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
 
   if (loading) return <LoadingSpinner />;
 
+  const filteredCraftsmen = selectedCategorySlug
+    ? craftsmen.filter((c) => c.category_slug === selectedCategorySlug)
+    : craftsmen;
+
   return (
     <>
       <SEOHead title="Zanaatkarlar" description="Niğde'deki zanaatkarları kategorilere göre keşfedin" />
       <div className="container">
         <h1 className="section-title" style={{ marginTop: '1rem' }}>Zanaatkarlar</h1>
-        <p className="section-subtitle">Kategorilere göre zanaatkarları keşfedin</p>
+        <p className="section-subtitle">Kategorilere göre zanaatkarları keşfedin ve profillerini inceleyin.</p>
 
-        <div className="grid-3">
+        {/* Kategori Filtreleri */}
+        <div style={{
+          display: 'flex',
+          gap: '0.75rem',
+          flexWrap: 'wrap',
+          marginBottom: '2.5rem'
+        }}>
+          <button
+            onClick={() => setSelectedCategorySlug(null)}
+            style={{
+              padding: '0.5rem 1.25rem',
+              borderRadius: '20px',
+              border: `1px solid var(--primary-color)`,
+              background: selectedCategorySlug === null ? 'var(--primary-color)' : 'transparent',
+              color: selectedCategorySlug === null ? '#111827' : 'var(--text-color)',
+              fontWeight: 600,
+              cursor: 'pointer',
+              transition: 'all 0.3s ease'
+            }}
+          >
+            Tümü <span>({craftsmen.length})</span>
+          </button>
+
           {categories.map((cat) => (
-            <Link to={`/zanaatkarlar/${cat.slug}`} key={cat.id}>
-              <div className="card">
-                {cat.image_url && (
-                  <img src={cat.image_url} alt={cat.name} className="card-image" />
+            <button
+              key={cat.id}
+              onClick={() => setSelectedCategorySlug(cat.slug)}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                padding: '0.5rem 1.25rem',
+                borderRadius: '20px',
+                border: `1px solid ${selectedCategorySlug === cat.slug ? 'var(--primary-color)' : 'var(--border-color)'}`,
+                background: selectedCategorySlug === cat.slug ? 'var(--primary-color)' : 'var(--bg-alt)',
+                color: selectedCategorySlug === cat.slug ? '#111827' : 'var(--text-color)',
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.3s ease'
+              }}
+            >
+              {cat.icon && <span>{cat.icon}</span>}
+              {cat.name} <span>({craftsmen.filter((c) => c.category_slug === cat.slug).length})</span>
+            </button>
+          ))}
+        </div>
+
+        {/* Zanaatkarlar Grid */}
+        <div className="grid-3">
+          {filteredCraftsmen.map((c) => (
+            <Link to={`/zanaatkarlar/${c.category_slug}/${c.slug}`} key={c.id}>
+              <div className="card fade-in-up" style={{ height: '100%' }}>
+                {c.profile_image ? (
+                  <div className="card-image-wrapper">
+                    <img src={c.profile_image} alt={c.name} className="card-image" />
+                  </div>
+                ) : (
+                  <div className="card-image-wrapper" style={{ height: '220px', background: 'var(--bg-alt)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <span style={{ fontSize: '3rem', color: 'var(--border-color)' }}></span>
+                  </div>
                 )}
-                <div className="card-body" style={{ textAlign: 'center' }}>
-                  {cat.icon && <span style={{ fontSize: '2rem' }}>{cat.icon}</span>}
-                  <h3 style={{ marginTop: '0.5rem', fontWeight: 700 }}>{cat.name}</h3>
-                  {cat.description && (
-                    <p style={{ marginTop: '0.5rem', fontSize: '0.9rem', color: '#6b7280' }}>
-                      {cat.description}
+                <div className="card-body">
+                  <span style={{
+                    display: 'inline-block',
+                    background: 'var(--primary-color)',
+                    color: '#111827',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    padding: '0.2rem 0.6rem',
+                    borderRadius: '12px',
+                    marginBottom: '0.5rem',
+                    width: 'fit-content'
+                  }}>
+                    {c.category_name}
+                  </span>
+                  <h3 style={{ fontWeight: 700 }}>{c.name}</h3>
+                  {c.title && (
+                    <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginTop: '0.25rem' }}>
+                      {c.title}
+                    </p>
+                  )}
+                  {c.city && (
+                    <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '0.5rem' }}>
+                      📍 {c.city}
                     </p>
                   )}
                 </div>
@@ -45,10 +128,12 @@ function CategoriesPage() {
           ))}
         </div>
 
-        {categories.length === 0 && (
-          <p style={{ textAlign: 'center', color: '#9ca3af', marginTop: '2rem' }}>
-            Henüz kategori eklenmemiş.
-          </p>
+        {filteredCraftsmen.length === 0 && (
+          <div style={{ textAlign: 'center', padding: '3rem 1rem', background: 'var(--card-bg)', borderRadius: 'var(--radius)', border: '1px solid var(--border-color)' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>
+              Bu kategoride henüz bir zanaatkar bulunmamaktadır.
+            </p>
+          </div>
         )}
       </div>
     </>

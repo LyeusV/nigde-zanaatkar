@@ -11,7 +11,7 @@ function HomePage() {
       
       {/* Hero Section */}
       <section style={{
-        padding: '6rem 1.5rem',
+        padding: 'clamp(3rem, 10vw, 6rem) 1.5rem',
         textAlign: 'center',
         background: 'linear-gradient(to bottom, var(--bg-alt), var(--bg-color))',
         borderBottom: '1px solid var(--border-color)',
@@ -20,19 +20,19 @@ function HomePage() {
       }}>
         {/* Background Decorative Blobs */}
         <div style={{
-          position: 'absolute', top: '-100px', left: '10%', width: '300px', height: '300px',
+          position: 'absolute', top: '-10%', left: '5%', width: 'clamp(150px, 30vw, 300px)', height: 'clamp(150px, 30vw, 300px)',
           background: 'var(--primary-color)', opacity: '0.1', filter: 'blur(80px)', borderRadius: '50%'
         }}></div>
         <div style={{
-          position: 'absolute', bottom: '-50px', right: '10%', width: '250px', height: '250px',
+          position: 'absolute', bottom: '-5%', right: '5%', width: 'clamp(100px, 20vw, 250px)', height: 'clamp(100px, 20vw, 250px)',
           background: 'var(--accent-color)', opacity: '0.1', filter: 'blur(70px)', borderRadius: '50%'
         }}></div>
 
         <div className="container" style={{ position: 'relative', zIndex: 10 }}>
-          <h1 className="section-title fade-in-up" style={{ fontSize: '3.5rem', marginBottom: '1.5rem', lineHeight: 1.1 }}>
+          <h1 className="section-title fade-in-up" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '1.5rem', lineHeight: 1.1 }}>
             Niğde'nin <span className="text-gradient">Zanaatkarlarını</span> Keşfedin
           </h1>
-          <p className="section-subtitle fade-in-up delay-100" style={{ margin: '0 auto 2.5rem', fontSize: '1.25rem', maxWidth: '700px' }}>
+          <p className="section-subtitle fade-in-up delay-100" style={{ margin: '0 auto 2.5rem', fontSize: 'clamp(1.1rem, 2vw, 1.25rem)', maxWidth: '700px' }}>
             Yılların birikimini sanata dönüştüren yerel ustalarımız, eşsiz el emekleriyle sitemizde sizlerle buluşuyor. Gerçek kaliteyi ustalardan öğrenin.
           </p>
           <div className="fade-in-up delay-200" style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>

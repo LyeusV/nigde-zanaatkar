@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nzr-db-prod
+    restart: always
+    environment:
+      POSTGRES_DB: nzr_db
+      POSTGRES_USER: nzr_user
+      POSTGRES_PASSWORD: nzr_secret_prod_password # Güvenli bir şifre belirle
+    volumes:
+      - pgdata_prod:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nzr_user -d nzr_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nzr-backend-prod
+    restart: always
+    environment:
+      NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: nzr_db
+      DB_USER: nzr_user
+      DB_PASSWORD: nzr_secret_prod_password # DB ile aynı olmalı
+      JWT_SECRET: super_gizli_production_anahtari # Güçlü bir anahtar gir
+      JWT_EXPIRES_IN: 7d
+      UPLOAD_MAX_SIZE: 52428800
+      CLIENT_URL: https://z-nigde.agorasylwia.com
+      API_PORT: 5000
+    volumes:
+      - uploads_prod:/app/uploads
+    command: npm start # Nodemon iptal, normal node index.js çalışacak
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nzr-frontend-prod
+    restart: always
+    environment:
+      VITE_API_URL: https://z-nigde.agorasylwia.com/api
+      VITE_ASSET_URL: https://z-nigde.agorasylwia.com
+    # Production derlemesi al ve statik dosyaları sun:
+    command: sh -c "npm run build && npx --yes serve -s dist -l 5173"
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    container_name: nzr-nginx-prod
+    restart: always
+    ports:
+      - "8080:80" # Konteyner 8080 portundan dışarı açılıyor
+    volumes:
+      - ./nginx/nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - uploads_prod:/usr/share/nginx/uploads:ro
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  pgdata_prod:
+    driver: local
+  uploads_prod:
+    driver: local

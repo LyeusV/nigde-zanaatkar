@@ -29,7 +29,7 @@ function AboutPage() {
           maxWidth: '800px',
           margin: '0 auto',
           background: 'var(--card-bg)',
-          padding: '3rem',
+          padding: 'clamp(1.5rem, 5vw, 3rem)',
           borderRadius: 'var(--radius)',
           boxShadow: 'var(--card-shadow)',
           border: '1px solid var(--border-color)'

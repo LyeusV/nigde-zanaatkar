@@ -1,8 +1,16 @@
-import { Link, NavLink } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
 
 function Navbar() {
-  const { siteName, siteLogo, themeMode, toggleTheme } = useTheme();
+  const { siteName, themeMode, toggleTheme } = useTheme();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <nav className="navbar">
@@ -11,57 +19,57 @@ function Navbar() {
         justifyContent: 'space-between',
         alignItems: 'center',
         height: '80px',
+        position: 'relative'
       }}>
-        <Link to="/" className="navbar-brand" style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '1rem',
-          color: 'var(--text-color)',
-          fontSize: '1.4rem',
-          fontWeight: 800,
-          fontFamily: 'var(--font-heading)',
-          letterSpacing: '-0.02em',
-        }}>
-          {/* {siteLogo && (
-            <img
-              src={siteLogo}
-              alt={siteName}
-              style={{ height: '44px', width: 'auto', borderRadius: '8px' }}
-            />
-          )} */}
-          <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span>
-        </Link>
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-start' }}>
+          <Link to="/" className="navbar-brand" style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '1rem',
+            color: 'var(--text-color)',
+            fontSize: '1.4rem',
+            fontWeight: 800,
+            fontFamily: 'var(--font-heading)',
+            letterSpacing: '-0.02em',
+          }}>
+            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span>
+          </Link>
+        </div>
 
-        <div className="navbar-links" style={{
+        <div className={`navbar-links ${isMobileMenuOpen ? 'mobile-open' : ''}`} style={{
+          flex: 100,
           display: 'flex',
           gap: '2.5rem',
           alignItems: 'center',
+          justifyContent: 'flex-end',
         }}>
           <NavLink
             to="/"
             end
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
-            Ana Sayfa
+            <span className='nav-link-text'>Ana Sayfa</span>
           </NavLink>
           <NavLink
             to="/hakkimizda"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
-            Hakkımızda
+            <span className='nav-link-text'>Hakkımızda</span>
           </NavLink>
           <NavLink
             to="/zanaatkarlar"
             className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
           >
-            Zanaatkarlar
+            <span className='nav-link-text'>Zanaatkarlar</span>
           </NavLink>
+        </div>
 
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '1rem' }}>
           <button
             onClick={toggleTheme}
-            className="btn-icon"
+            className="btn-icon theme-btn"
             aria-label="Toggle Theme"
-            style={{ marginLeft: '1rem', background: 'transparent', border: 'none' }}
+            style={{ background: 'transparent', border: 'none' }}
           >
             {themeMode === 'light' ? (
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--text-color)' }}>
@@ -78,6 +86,26 @@ function Navbar() {
                 <line x1="21" y1="12" x2="23" y2="12"></line>
                 <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+            )}
+          </button>
+
+          <button
+            className="btn-icon hamburger-btn"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            style={{ background: 'transparent', border: 'none', display: 'none' }}
+            aria-label="Toggle Mobile Menu"
+          >
+            {isMobileMenuOpen ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--text-color)' }}>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--text-color)' }}>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
               </svg>
             )}
           </button>

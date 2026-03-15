@@ -7,7 +7,6 @@ import Layout from './components/layout/Layout';
 import HomePage from './pages/public/HomePage';
 import AboutPage from './pages/public/AboutPage';
 import CategoriesPage from './pages/public/CategoriesPage';
-import CraftsmenListPage from './pages/public/CraftsmenListPage';
 import CraftsmanDetailPage from './pages/public/CraftsmanDetailPage';
 
 // Admin Pages
@@ -29,7 +28,6 @@ function App() {
         <Route index element={<HomePage />} />
         <Route path="hakkimizda" element={<AboutPage />} />
         <Route path="zanaatkarlar" element={<CategoriesPage />} />
-        <Route path="zanaatkarlar/:categorySlug" element={<CraftsmenListPage />} />
         <Route path="zanaatkarlar/:categorySlug/:craftsmanSlug" element={<CraftsmanDetailPage />} />
       </Route>
 

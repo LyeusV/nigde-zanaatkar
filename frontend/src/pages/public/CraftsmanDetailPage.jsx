@@ -49,13 +49,13 @@ function CraftsmanDetailPage() {
       <div className="container">
         {/* Breadcrumb */}
         <div style={{ marginTop: '1rem', marginBottom: '1rem', fontSize: '0.9rem' }}>
-          <Link to="/zanaatkarlar" style={{ color: 'var(--primary-color)' }}>Zanaatkarlar</Link>
-          {' / '}
-          <Link to={`/zanaatkarlar/${categorySlug}`} style={{ color: 'var(--primary-color)' }}>
-            {craftsman.category_name}
+          <Link to="/zanaatkarlar" style={{ color: 'var(--primary-color)' }}>
+            Zanaatkarlar
           </Link>
           {' / '}
-          <span style={{ color: '#6b7280' }}>{craftsman.name}</span>
+          <span style={{ color: 'var(--text-muted)' }}>{craftsman.category_name}</span>
+          {' / '}
+          <span style={{ color: 'var(--text-muted)' }}>{craftsman.name}</span>
         </div>
 
         {/* Header */}

@@ -1,5 +1,5 @@
-/* =============================================
-   Niğde Zanaatkarlar Rehberi - Global Styles
+﻿/* =============================================
+   NiÄŸde Zanaatkarlar Rehberi - Global Styles
    Modern Aesthetic with Light & Dark Modes
    ============================================= */
 
@@ -678,4 +678,29 @@ ol {
   .admin-content {
     margin-left: 220px;
   }
+}
+
+/* Video Embed Styles */
+.card-body iframe, .card-body jodit-media {
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  margin: 1.5rem auto;
+  display: block;
+}
+
+.jodit-media_wrapper--video, .jodit_video_wrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  max-width: 100%;
+  margin: 1rem 0;
+}
+
+.jodit-media_wrapper--video iframe, .jodit_video_wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
 }

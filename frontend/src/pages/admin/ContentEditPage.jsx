@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import TipTapEditor from '../../components/editor/TipTapEditor';
+import AdvancedEditor from '../../components/editor/AdvancedEditor';
 import api from '../../api/axios';
 
 function ContentEditPage() {
@@ -76,7 +76,7 @@ function ContentEditPage() {
           </div>
           <div className="form-group">
             <label>İçerik Detayları</label>
-            <TipTapEditor
+            <AdvancedEditor
               content={editorData.html || ''}
               onUpdate={setEditorData}
             />

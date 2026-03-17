@@ -44,6 +44,18 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
         }
       },
       imageDefaultWidth: 400,
+      
+      // Video and iframe specific settings
+      useSplitMode: true,
+      safeMode: false,
+      editHTMLDocumentMode: true,
+      iframeSandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation',
+      cleanHTML: {
+        timeout: 100,
+        fillEmptyParagraph: false,
+        useIframeResizer: false, 
+        denyTags: { },        
+      },
       video: {
         youtube: {
           insert: true,
@@ -51,6 +63,7 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
           height: '400'
         }
       },
+      
       buttons: [
         'source', '|',
         'bold',
@@ -102,7 +115,8 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
         
         /* Fix for YouTube / Iframes rendering in Jodit */
         .advanced-editor-container iframe,
-        .advanced-editor-container jodit-media {
+        .advanced-editor-container jodit-media,
+        .advanced-editor-container .jodit_video_wrapper {
           display: block !important;
           width: 100% !important;
           min-height: 400px !important;
@@ -110,6 +124,7 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
           border: 1px solid var(--border-color, #e5e7eb) !important;
           border-radius: var(--radius-sm, 8px) !important;
           margin: 1rem 0;
+          pointer-events: auto !important; /* Allow interactions */
         }
         
         .jodit-media_wrapper--video, .jodit_video_wrapper {

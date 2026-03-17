@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import sanitizeHtml from 'sanitize-html';
 import SEOHead from '../../components/common/SEOHead';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import ContactInfo from '../../components/common/ContactInfo';
@@ -83,7 +84,6 @@ function CraftsmanDetailPage() {
         {content && content.is_published && content.content_html && (
           //  border: '1px solid var(--border-color)', borderRadius: 'var(--radius)', padding: '1rem', textAlign: 'center', boxShadow: 'var(--shadow)'
           <div
-
             className='card'
             style={{ marginTop: '2rem', marginBottom: '2rem', }}>
             {content.title && (
@@ -93,7 +93,20 @@ function CraftsmanDetailPage() {
                 {content.title}
               </h2>
             )}
-            <div className="card-body" dangerouslySetInnerHTML={{ __html: content.content_html }} />
+            <div
+              className="card-body"
+              dangerouslySetInnerHTML={{
+                __html: sanitizeHtml(content.content_html, {
+                  allowedTags: sanitizeHtml.defaults.allowedTags.concat(['iframe', 'jodit-media']),
+                  allowedAttributes: {
+                    ...sanitizeHtml.defaults.allowedAttributes,
+                    iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox'],
+                    '*': ['style', 'class']
+                  },
+                  allowedIframeHostnames: ['www.youtube.com', 'player.vimeo.com']
+                })
+              }}
+            />
           </div>
         )}
 

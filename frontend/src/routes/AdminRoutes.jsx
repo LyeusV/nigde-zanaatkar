@@ -4,10 +4,12 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import LoadingSpinner from '../components/common/LoadingSpinner';
 import { FaHome, FaCog, FaList, FaUsers, FaImage, FaFileAlt, FaSignOutAlt, FaBars, FaTimes } from 'react-icons/fa';
+import { useTheme } from '../context/ThemeContext';
 
 function AdminRoutes() {
   const { isAuthenticated, loading, logout, user } = useAuth();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const { toggleTheme } = useTheme();
 
   if (loading) return <LoadingSpinner />;
   if (!isAuthenticated) return <Navigate to="/admin/login" replace />;
@@ -19,6 +21,9 @@ function AdminRoutes() {
       {/* Mobile Nav Header */}
       <div className="admin-mobile-nav">
         <div style={{ fontWeight: 700, fontSize: '1.2rem' }}>🛠 Admin Panel</div>
+
+
+
         <button onClick={() => setIsSidebarOpen(true)} style={{ background: 'transparent', color: '#fff', border: 'none', fontSize: '1.5rem' }}>
           <FaBars />
         </button>
@@ -32,6 +37,12 @@ function AdminRoutes() {
       <aside className={`admin-sidebar ${isSidebarOpen ? 'open' : ''}`}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem', paddingBottom: '1rem', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
           <h2 style={{ fontSize: '1.2rem', margin: 0, padding: 0, border: 'none' }}>🛠 Admin Panel</h2>
+          <button
+            onClick={toggleTheme}
+            className="btn-icon theme-btn"
+            aria-label="Toggle Theme"
+            style={{ border: 'none' }}
+          ></button>
           <button className="hamburger-btn" onClick={closeSidebar} style={{ background: 'transparent', color: '#fff', border: 'none', fontSize: '1.2rem', display: 'none' /* handled by css */ }}>
             <FaTimes />
           </button>

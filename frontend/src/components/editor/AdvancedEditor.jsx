@@ -44,23 +44,94 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
         }
       },
       imageDefaultWidth: 400,
-      
+
       // Video and iframe specific settings
-      useSplitMode: true,
+      iframe: true,
+      toolbarSticky: false,
+      useSplitMode: false,
       safeMode: false,
-      editHTMLDocumentMode: true,
-      iframeSandbox: 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation',
+      editHTMLDocumentMode: false,
+      // Very permissive sandbox for the editor's iframe itself
+      iframeSandbox: 'allow-scripts allow-same-origin allow-popups allow-forms allow-modals allow-top-navigation-by-user-activation',
+      // Style to match the public site exactly
+      iframeStyle: `
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap');
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body {
+          font-family: 'Inter', -apple-system, sans-serif;
+          font-size: 16px;
+          line-height: 1.7;
+          color: #111827;
+          background-color: #fff;
+          padding: 30px;
+          -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 {
+          font-family: 'Outfit', sans-serif;
+          font-weight: 700;
+          color: #111827;
+          margin-top: 2rem;
+          margin-bottom: 1rem;
+          line-height: 1.2;
+        }
+        h1 { font-size: 2.25rem; }
+        h2 { font-size: 1.875rem; }
+        h3 { font-size: 1.5rem; }
+        p { margin-bottom: 1.5rem; }
+        ul, ol {
+          margin-bottom: 1.5rem;
+          padding-left: 2rem;
+          display: block !important;
+        }
+        ul { list-style-type: disc !important; }
+        ol { list-style-type: decimal !important; }
+        li {
+          margin-bottom: 0.5rem;
+          display: list-item !important;
+        }
+        iframe {
+          border-radius: 12px;
+          border: 0;
+          max-width: 100%;
+          margin: 1.5rem auto;
+          display: block;
+          background: #000;
+        }
+        /* Jodit internal video wrappers */
+        .jodit-media_wrapper--video, .jodit_video_wrapper {
+          position: relative;
+          padding-bottom: 56.25%;
+          height: 0;
+          overflow: hidden;
+          max-width: 100%;
+          margin: 1.5rem 0;
+          background: #000;
+          border-radius: 12px;
+        }
+        .jodit-media_wrapper--video iframe, .jodit_video_wrapper iframe {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100% !important;
+          height: 100% !important;
+        }
+      `,
       cleanHTML: {
         timeout: 100,
         fillEmptyParagraph: false,
         useIframeResizer: false, 
-        denyTags: { },        
+        denyTags: { },
+        // Crucial for keeping original video tags safe
+        allowAttributes: {
+          iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox', 'style'],
+          '*': ['style', 'class', 'id', 'data-jodit-id']
+        }
       },
       video: {
         youtube: {
           insert: true,
           width: '100%',
-          height: '400'
+          height: '450'
         }
       },
       
@@ -72,7 +143,7 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
         'italic', '|',
         'ul',
         'ol', '|',
-        'outdent', 'indent',  '|',
+        'outdent', 'indent', '|',
         'font',
         'fontsize',
         'brush',
@@ -99,49 +170,6 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
 
   return (
     <div className="advanced-editor-container">
-      <style>{`
-        .advanced-editor-container .jodit-toolbar__box {
-          background-color: var(--card-bg, #fff) !important;
-          border-bottom: 1px solid var(--border-color, #e5e7eb) !important;
-        }
-        .advanced-editor-container .jodit-container {
-          border-color: var(--border-color, #e5e7eb) !important;
-          border-radius: var(--radius) !important;
-        }
-        .advanced-editor-container .jodit-workplace {
-          background-color: var(--bg-color, #fff) !important;
-          color: var(--text-color, #1f2937) !important;
-        }
-        
-        /* Fix for YouTube / Iframes rendering in Jodit */
-        .advanced-editor-container iframe,
-        .advanced-editor-container jodit-media,
-        .advanced-editor-container .jodit_video_wrapper {
-          display: block !important;
-          width: 100% !important;
-          min-height: 400px !important;
-          background-color: #000;
-          border: 1px solid var(--border-color, #e5e7eb) !important;
-          border-radius: var(--radius-sm, 8px) !important;
-          margin: 1rem 0;
-          pointer-events: auto !important; /* Allow interactions */
-        }
-        
-        .jodit-media_wrapper--video, .jodit_video_wrapper {
-          position: relative;
-          padding-bottom: 56.25%; /* 16:9 ratio */
-          height: 0;
-          overflow: hidden;
-          max-width: 100%;
-        }
-        .jodit-media_wrapper--video iframe, .jodit_video_wrapper iframe {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100% !important;
-          height: 100% !important;
-        }
-      `}</style>
       <JoditEditor
         ref={editor}
         value={content || ''}
@@ -152,7 +180,7 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
             onUpdate({ json: {}, html: newContent });
           }
         }}
-        onChange={() => {}} 
+        onChange={() => { }}
       />
     </div>
   );

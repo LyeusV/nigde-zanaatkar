@@ -97,11 +97,31 @@ function CraftsmanDetailPage() {
               className="card-body"
               dangerouslySetInnerHTML={{
                 __html: sanitizeHtml(content.content_html, {
-                  allowedTags: sanitizeHtml.defaults.allowedTags.concat(['iframe', 'jodit-media']),
+                  allowedTags: [
+                    'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'blockquote', 'p', 'a', 'ul', 'ol',
+                    'nl', 'li', 'b', 'i', 'strong', 'em', 'strike', 'code', 'hr', 'br', 'div',
+                    'table', 'thead', 'caption', 'tbody', 'tr', 'th', 'td', 'pre', 'iframe', 'span', 'img'
+                  ],
                   allowedAttributes: {
-                    ...sanitizeHtml.defaults.allowedAttributes,
-                    iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox'],
-                    '*': ['style', 'class']
+                    a: [ 'href', 'name', 'target' ],
+                    img: [ 'src', 'alt', 'title', 'width', 'height', 'loading' ],
+                    iframe: [ 'src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox', 'style' ],
+                    '*': [ 'style', 'class', 'id', 'data-*' ]
+                  },
+                  allowedStyles: {
+                    '*': {
+                      // Allow everything Jodit might use for layout/bullets
+                      'color': [/^#(?:[0-9a-f]{3}){1,2}$/i, /rgb\(\d+,\s*\d+,\s*\d+\)/i, /hsl\(\d+,\s*\d+%,\s*\d+%\)/i],
+                      'background-color': [/^#(?:[0-9a-f]{3}){1,2}$/i, /rgb\(\d+,\s*\d+,\s*\d+\)/i, /hsl\(\d+,\s*\d+%,\s*\d+%\)/i],
+                      'text-align': [/^left$/, /^right$/, /^center$/, /^justify$/],
+                      'font-size': [/^\d+(?:px|em|rem|%)$/],
+                      'padding-left': [/^\d+(?:px|em|rem|%)$/],
+                      'margin-left': [/^\d+(?:px|em|rem|%)$/],
+                      'list-style-type': [/^disc$/, /^circle$/, /^square$/, /^decimal$/, /^lower-alpha$/, /^upper-alpha$/],
+                      'width': [/^\d+(?:px|em|rem|%)$/],
+                      'height': [/^\d+(?:px|em|rem|%)$/],
+                      'border': [/^.*$/]
+                    }
                   },
                   allowedIframeHostnames: ['www.youtube.com', 'player.vimeo.com']
                 })

@@ -35,8 +35,25 @@ function Navbar() {
             lineHeight: '1.2',
           }}>
             {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span> */}
-            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span>
-            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span>
+            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span> */}
+            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span> */}
+            <video
+              src="/navbar-logo.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label="Niğde Zanaatkarlar Rehberi"
+              style={{
+                height: '60px',
+                width: 'auto',
+                borderRadius: '12px',
+                boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
+                transition: 'transform 0.3s ease'
+              }}
+              onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
+              onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
+            />
           </Link>
         </div>
 

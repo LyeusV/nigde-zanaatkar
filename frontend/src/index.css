@@ -111,7 +111,46 @@ button {
   outline: none;
 }
 
-.prose, .card-body, .jodit-wysiwyg { line-height: 1.7; font-family: var(--font-family); } .prose ul, .card-body ul, .jodit-wysiwyg ul { list-style-type: disc !important; margin-left: 1.5rem !important; padding-left: 0 !important; margin-bottom: 1rem !important; } .prose ol, .card-body ol, .jodit-wysiwyg ol { list-style-type: decimal !important; margin-left: 1.5rem !important; padding-left: 0 !important; margin-bottom: 1rem !important; } .prose li, .card-body li, .jodit-wysiwyg li { margin-bottom: 0.5rem; display: list-item !important; } .prose h1, .card-body h1, .jodit-wysiwyg h1, .prose h2, .card-body h2, .jodit-wysiwyg h2, .prose h3, .card-body h3, .jodit-wysiwyg h3 { margin-top: 1.5rem; margin-bottom: 1rem; } .prose p, .card-body p, .jodit-wysiwyg p { margin-bottom: 1rem; }
+/* ---- Unified Content Styles (Admin & Public) ---- */
+.prose, .card-body, .jodit-wysiwyg {
+  font-family: var(--font-family) !important;
+  line-height: 1.8 !important;
+  color: var(--text-color) !important;
+}
+
+.prose h1, .card-body h1, .jodit-wysiwyg h1 { font-size: 2.25rem; font-weight: 800; margin-top: 2rem; margin-bottom: 1rem; color: var(--text-color); }
+.prose h2, .card-body h2, .jodit-wysiwyg h2 { font-size: 1.875rem; font-weight: 700; margin-top: 1.75rem; margin-bottom: 1rem; color: var(--text-color); }
+.prose h3, .card-body h3, .jodit-wysiwyg h3 { font-size: 1.5rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text-color); }
+.prose p, .card-body p, .jodit-wysiwyg p { margin-bottom: 1.25rem; }
+
+.prose ul, .card-body ul, .jodit-wysiwyg ul {
+  list-style-type: disc !important;
+  padding-left: 2rem !important;
+  margin-bottom: 1.5rem !important;
+  display: block !important;
+}
+
+.prose ol, .card-body ol, .jodit-wysiwyg ol {
+  list-style-type: decimal !important;
+  padding-left: 2rem !important;
+  margin-bottom: 1.5rem !important;
+  display: block !important;
+}
+
+.prose li, .card-body li, .jodit-wysiwyg li {
+  margin-bottom: 0.5rem;
+  display: list-item !important;
+  list-style: inherit !important;
+}
+
+.prose blockquote, .card-body blockquote, .jodit-wysiwyg blockquote {
+  border-left: 4px solid var(--primary-color);
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  background: var(--bg-alt);
+  font-style: italic;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
 
 /* ---- Utility Classes ---- */
 .container {
@@ -701,6 +740,7 @@ button {
   height: 100% !important;
   border: 0;
 }
+
 
 
 

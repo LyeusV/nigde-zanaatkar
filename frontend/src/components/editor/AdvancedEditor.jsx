@@ -119,8 +119,8 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
       cleanHTML: {
         timeout: 100,
         fillEmptyParagraph: false,
-        useIframeResizer: false, 
-        denyTags: { },
+        useIframeResizer: false,
+        denyTags: {},
         // Crucial for keeping original video tags safe
         allowAttributes: {
           iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox', 'style'],
@@ -134,7 +134,7 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
           height: '450'
         }
       },
-      
+
       buttons: [
         'source', '|',
         'bold',

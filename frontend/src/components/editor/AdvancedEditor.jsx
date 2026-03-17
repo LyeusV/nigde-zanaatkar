@@ -45,86 +45,23 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
       },
       imageDefaultWidth: 400,
 
-      // Video and iframe specific settings
-      iframe: true,
+      // Video and iframe specific settings (FINAL REFINED SOLUTION)
+      iframe: false, // Use inline mode to avoid nested iframe sandbox issues
       toolbarSticky: false,
       useSplitMode: false,
       safeMode: false,
       editHTMLDocumentMode: false,
-      // Very permissive sandbox for the editor's iframe itself
-      iframeSandbox: 'allow-scripts allow-same-origin allow-popups allow-forms allow-modals allow-top-navigation-by-user-activation',
-      // Style to match the public site exactly
-      iframeStyle: `
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap');
-        * { margin:0; padding:0; box-sizing: border-box; }
-        body {
-          font-family: 'Inter', -apple-system, sans-serif;
-          font-size: 16px;
-          line-height: 1.7;
-          color: #111827;
-          background-color: #fff;
-          padding: 30px;
-          -webkit-font-smoothing: antialiased;
-        }
-        h1, h2, h3, h4, h5, h6 {
-          font-family: 'Outfit', sans-serif;
-          font-weight: 700;
-          color: #111827;
-          margin-top: 2rem;
-          margin-bottom: 1rem;
-          line-height: 1.2;
-        }
-        h1 { font-size: 2.25rem; }
-        h2 { font-size: 1.875rem; }
-        h3 { font-size: 1.5rem; }
-        p { margin-bottom: 1.5rem; }
-        ul, ol {
-          margin-bottom: 1.5rem;
-          padding-left: 2rem;
-          display: block !important;
-        }
-        ul { list-style-type: disc !important; }
-        ol { list-style-type: decimal !important; }
-        li {
-          margin-bottom: 0.5rem;
-          display: list-item !important;
-        }
-        iframe {
-          border-radius: 12px;
-          border: 0;
-          max-width: 100%;
-          margin: 1.5rem auto;
-          display: block;
-          background: #000;
-        }
-        /* Jodit internal video wrappers */
-        .jodit-media_wrapper--video, .jodit_video_wrapper {
-          position: relative;
-          padding-bottom: 56.25%;
-          height: 0;
-          overflow: hidden;
-          max-width: 100%;
-          margin: 1.5rem 0;
-          background: #000;
-          border-radius: 12px;
-        }
-        .jodit-media_wrapper--video iframe, .jodit_video_wrapper iframe {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100% !important;
-          height: 100% !important;
-        }
-      `,
+      iframeSandbox: null, // No sandbox for inline mode
+      
+      // Prevent Jodit from scrubbing the HTML - crucial for YouTube persistence
+      cleanupHTML: false,
       cleanHTML: {
-        timeout: 100,
         fillEmptyParagraph: false,
-        useIframeResizer: false,
-        denyTags: {},
-        // Crucial for keeping original video tags safe
+        useIframeResizer: false, 
+        denyTags: { },
         allowAttributes: {
-          iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox', 'style'],
-          '*': ['style', 'class', 'id', 'data-jodit-id']
+          iframe: ['src', 'width', 'height', 'frameborder', 'allow', 'allowfullscreen', 'sandbox', 'style', 'title'],
+          '*': ['style', 'class', 'id', 'data-*']
         }
       },
       video: {
@@ -132,6 +69,29 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
           insert: true,
           width: '100%',
           height: '450'
+        }
+      },
+      
+      events: {
+        afterInit: (jodit) => {
+          // Force fix for YouTube sandbox inside the editor
+          const fixIframes = () => {
+            if (!jodit.editor) return;
+            const iframes = jodit.editor.querySelectorAll('iframe');
+            iframes.forEach(iframe => {
+              // Strip Jodit-imposed sandbox that blocks scripts
+              if (iframe.hasAttribute('sandbox')) {
+                iframe.removeAttribute('sandbox');
+              }
+              // Ensure permissions are set for playback
+              if (!iframe.getAttribute('allow')) {
+                iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+              }
+            });
+          };
+          
+          fixIframes();
+          jodit.e.on('change afterInsertNode', fixIframes);
         }
       },
 
@@ -170,14 +130,35 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
 
   return (
     <div className="advanced-editor-container">
+      <style>{`
+        .advanced-editor-container .jodit-container {
+          border-color: var(--border-color, #e5e7eb) !important;
+          border-radius: var(--radius) !important;
+        }
+        .jodit-wysiwyg.prose {
+          min-height: 500px;
+          background: #fff;
+          padding: 30px !important; /* Matches public preview */
+          color: #111827 !important;
+        }
+        /* Ensure video wrappers are visible in the editor */
+        .jodit-wysiwyg iframe, .jodit-wysiwyg .jodit_video_wrapper {
+          pointer-events: auto !important;
+          display: block !important;
+        }
+      `}</style>
       <JoditEditor
         ref={editor}
         value={content || ''}
         config={config}
+        className="prose card-body"
         tabIndex={1}
         onBlur={(newContent) => {
           if (onUpdate) {
-            onUpdate({ json: {}, html: newContent });
+            // STRIP SANDBOX: Before saving, ensure the HTML string doesn't contain the restrictive sandbox attribute
+            // This is the definitive fix for "Blocked script execution" when reloading content
+            const cleanedHtml = newContent.replace(/<iframe\b([^>]*)sandbox="[^"]*"([^>]*)>/gi, '<iframe$1$2>');
+            onUpdate({ json: {}, html: cleanedHtml });
           }
         }}
         onChange={() => { }}

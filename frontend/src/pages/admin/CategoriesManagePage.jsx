@@ -68,7 +68,7 @@ function CategoriesManagePage() {
       <div className="admin-header">
         <h1 style={{ fontSize: '1.8rem', fontWeight: 800 }}>Kategoriler</h1>
         <button className="btn btn-primary" onClick={() => { resetForm(); setShowForm(!showForm); }}>
-          {showForm ? 'İptal' : '+ Yeni Zanaatkar'}
+          {showForm ? 'İptal' : '+ Yeni Kategori'}
         </button>
       </div>
 

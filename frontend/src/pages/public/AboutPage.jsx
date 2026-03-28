@@ -7,7 +7,7 @@ function AboutPage() {
   return (
     <>
       <SEOHead title="Hakkımızda" description={`${siteName} hakkında bilgiler ve misyonumuz.`} />
-      
+
       {/* Header Banner */}
       <section style={{
         padding: '5rem 1.5rem',
@@ -34,7 +34,7 @@ function AboutPage() {
           boxShadow: 'var(--card-shadow)',
           border: '1px solid var(--border-color)'
         }} className="fade-in-up delay-200">
-          
+
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--text-color)' }}>
             Biz Kimiz?
           </h2>
@@ -83,7 +83,7 @@ function AboutPage() {
             marginTop: '2rem'
           }}>
             <p style={{ margin: 0, fontStyle: 'italic', color: 'var(--text-muted)' }}>
-              "Elin emeği, gözün nuru... Niğde'nin değerlerine sahip çıkıyoruz."
+              "Niğde'nin değerlerine sahip çıkıyoruz."
             </p>
           </div>
         </div>

@@ -5,12 +5,12 @@ export const siteConfig = {
     site_logo: '/vite.svg', // Placeholder for logo
   },
   contact: {
-    contact_email: 'iletisim@nigdezanaatkar.com',
-    contact_phone: '+90 555 123 45 67',
+    contact_phone: '+90 542 177 88 93',
     contact_address: 'Niğde Merkez, Türkiye',
   },
   social: {
     social_instagram: 'https://instagram.com/nigdezanaatkar',
-    social_facebook: 'https://facebook.com/nigdezanaatkar',
+    // social_facebook: 'https://facebook.com/nigdezanaatkar',
+    // social_youtube: 'https://youtube.com/nigdezanaatkar',
   }
 };

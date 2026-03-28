@@ -219,6 +219,12 @@ button {
   padding: 3rem 0;
 }
 
+
+.page-content2 {
+  min-height: calc(100vh - 160px);
+}
+
+
 .text-gradient {
   background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
   -webkit-background-clip: text;

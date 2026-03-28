@@ -6,7 +6,7 @@ function Layout() {
   return (
     <>
       <Navbar />
-      <main className="page-content">
+      <main className="page-content2">
         <Outlet />
       </main>
       <Footer />

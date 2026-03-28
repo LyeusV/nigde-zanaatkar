@@ -1,5 +1,5 @@
 /* =============================================
-   NiÃ„Å¸de Zanaatkarlar Rehberi - Global Styles
+   Niğde Zanaatkarlar Rehberi - Global Styles
    Modern Aesthetic with Light & Dark Modes
    ============================================= */
 
@@ -14,6 +14,7 @@
   --accent-color: #e67e22;
 
   --bg-color: #fcfcfc;
+  --bg-rgb: 252, 252, 252;
   --bg-alt: #f3f4f6;
   --text-color: #111827;
   --text-muted: #6b7280;
@@ -24,6 +25,7 @@
 
   --border-color: #e5e7eb;
   --card-bg: #ffffff;
+  --card-bg-rgb: 255, 255, 255;
   --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
   --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 
@@ -44,6 +46,7 @@
   --accent-color: #fb923c;
 
   --bg-color: #0f172a;
+  --bg-rgb: 15, 23, 42;
   --bg-alt: #1e293b;
   --text-color: #f8fafc;
   --text-muted: #94a3b8;
@@ -54,6 +57,7 @@
 
   --border-color: #334155;
   --card-bg: #1e293b;
+  --card-bg-rgb: 30, 41, 59;
   --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
   --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
 }
@@ -112,47 +116,88 @@ button {
 }
 
 /* ---- Unified Content Styles (Admin & Public) ---- */
-.prose, .card-body, .jodit-wysiwyg {
+.prose,
+.card-body,
+.jodit-wysiwyg {
   font-family: var(--font-family) !important;
   line-height: 1.8 !important;
   color: var(--text-color) !important;
 }
 
-.prose h1, .card-body h1, .jodit-wysiwyg h1 { font-size: 2.25rem; font-weight: 800; margin-top: 2rem; margin-bottom: 1rem; color: var(--text-color); }
-.prose h2, .card-body h2, .jodit-wysiwyg h2 { font-size: 1.875rem; font-weight: 700; margin-top: 1.75rem; margin-bottom: 1rem; color: var(--text-color); }
-.prose h3, .card-body h3, .jodit-wysiwyg h3 { font-size: 1.5rem; font-weight: 600; margin-top: 1.5rem; margin-bottom: 0.75rem; color: var(--text-color); }
-.prose p, .card-body p, .jodit-wysiwyg p { margin-bottom: 1.25rem; }
+.prose h1,
+.card-body h1,
+.jodit-wysiwyg h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
 
-.prose ul, .card-body ul, .jodit-wysiwyg ul {
+.prose h2,
+.card-body h2,
+.jodit-wysiwyg h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-top: 1.75rem;
+  margin-bottom: 1rem;
+  color: var(--text-color);
+}
+
+.prose h3,
+.card-body h3,
+.jodit-wysiwyg h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-color);
+}
+
+.prose p,
+.card-body p,
+.jodit-wysiwyg p {
+  margin-bottom: 1.25rem;
+}
+
+.prose ul,
+.card-body ul,
+.jodit-wysiwyg ul {
   list-style-type: disc !important;
   padding-left: 2rem !important;
   margin-bottom: 1.5rem !important;
   display: block !important;
 }
 
-.prose ol, .card-body ol, .jodit-wysiwyg ol {
+.prose ol,
+.card-body ol,
+.jodit-wysiwyg ol {
   list-style-type: decimal !important;
   padding-left: 2rem !important;
   margin-bottom: 1.5rem !important;
   display: block !important;
 }
 
-.prose li, .card-body li, .jodit-wysiwyg li {
+.prose li,
+.card-body li,
+.jodit-wysiwyg li {
   margin-bottom: 0.5rem;
   display: list-item !important;
   list-style: inherit !important;
 }
 
 /* Force theme-compatible colors on elements with inline styles */
-.prose *, 
-.card-body *, 
+.prose *,
+.card-body *,
 .jodit-wysiwyg * {
   color: inherit !important;
   background-color: transparent !important;
 }
 
 /* Re-allow specific background colors if needed (optional, but keep it clean) */
-.prose blockquote, .card-body blockquote, .jodit-wysiwyg blockquote {
+.prose blockquote,
+.card-body blockquote,
+.jodit-wysiwyg blockquote {
   border-left: 4px solid var(--primary-color);
   padding: 1rem 1.5rem;
   margin: 1.5rem 0;
@@ -262,7 +307,13 @@ button {
   flex-direction: column;
 }
 
-@media (min-width: 769px) { .card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow-hover); border-color: var(--primary-color); } }
+@media (min-width: 769px) {
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-shadow-hover);
+    border-color: var(--primary-color);
+  }
+}
 
 .card-body {
   padding: 1.5rem;
@@ -279,7 +330,11 @@ button {
   transition: transform 0.5s ease;
 }
 
-@media (min-width: 769px) { .card:hover .card-image { transform: scale(1.05); } }
+@media (min-width: 769px) {
+  .card:hover .card-image {
+    transform: scale(1.05);
+  }
+}
 
 .card-image-wrapper {
   overflow: hidden;
@@ -720,16 +775,19 @@ button {
 }
 
 /* Video Embed Styles */
-.card-body iframe, .card-body jodit-media, .card-body .jodit_video_wrapper {
+.card-body iframe,
+.card-body jodit-media,
+.card-body .jodit_video_wrapper {
   max-width: 100%;
   border-radius: var(--radius-sm);
   margin: 1.5rem auto;
   display: block;
   /* Prevent focus jumps on mobile */
-  contain: layout; 
+  contain: layout;
 }
 
-.jodit-media_wrapper--video, .jodit_video_wrapper {
+.jodit-media_wrapper--video,
+.jodit_video_wrapper {
   position: relative;
   padding-bottom: 56.25%;
   height: 0;
@@ -741,7 +799,8 @@ button {
   contain: content;
 }
 
-.jodit-media_wrapper--video iframe, .jodit_video_wrapper iframe {
+.jodit-media_wrapper--video iframe,
+.jodit_video_wrapper iframe {
   position: absolute;
   top: 0;
   left: 0;
@@ -749,7 +808,3 @@ button {
   height: 100% !important;
   border: 0;
 }
-
-
-
-

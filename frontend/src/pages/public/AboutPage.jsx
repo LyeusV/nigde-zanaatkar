@@ -5,22 +5,32 @@ function AboutPage() {
   const { siteName } = useTheme();
 
   return (
-    <>
+    <div style={{
+      backgroundImage: 'linear-gradient(rgba(var(--bg-rgb), 0.8), rgba(var(--bg-rgb), 0.8)), url(/about.png)',
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundAttachment: 'fixed',
+      minHeight: '100vh'
+    }}>
       <SEOHead title="Hakkımızda" description={`${siteName} hakkında bilgiler ve misyonumuz.`} />
 
       {/* Header Banner */}
+
       <section style={{
         padding: '5rem 1.5rem',
         textAlign: 'center',
-        background: 'var(--bg-alt)',
+        background: 'transparent',
         borderBottom: '1px solid var(--border-color)',
+        backdropFilter: 'blur(10px)'
       }}>
+
         <div className="container">
           <h1 className="section-title fade-in-up">Hakkımızda</h1>
-          <p className="section-subtitle fade-in-up delay-100" style={{ margin: '1rem auto 0', maxWidth: '600px' }}>
+          <p className="section-subtitle fade-in-up delay-100" style={{ margin: '1rem auto 0', maxWidth: '600px', color: 'var(--text-color)' }}>
             Niğde'nin köklü zanaatkar kültürünü dijital dünya ile buluşturan köprü.
           </p>
         </div>
+
       </section>
 
       {/* Main Content */}
@@ -32,7 +42,9 @@ function AboutPage() {
           padding: 'clamp(1.5rem, 5vw, 3rem)',
           borderRadius: 'var(--radius)',
           boxShadow: 'var(--card-shadow)',
-          border: '1px solid var(--border-color)'
+          border: '1px solid var(--border-color)',
+          backdropFilter: 'blur(10px)',
+          backgroundColor: 'rgba(var(--card-bg-rgb), 0.9)'
         }} className="fade-in-up delay-200">
 
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--text-color)' }}>
@@ -88,7 +100,7 @@ function AboutPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

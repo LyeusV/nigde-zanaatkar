@@ -35,10 +35,10 @@ function Navbar() {
             lineHeight: '1.2',
           }}>
             {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span> */}
-            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span>
-            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span>
-            {/* <video
-              src="/texttt.mp4"
+            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span> */}
+            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span> */}
+            <video
+              src="/textt.webm"
               autoPlay
               loop
               muted
@@ -54,7 +54,7 @@ function Navbar() {
               }}
               onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
               onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
-            /> */}
+            />
           </Link>
         </div>
 

@@ -48,12 +48,13 @@ function HomePage() {
 
       {/* Features Section */}
       <section className="page-content3 container">
-        <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+
+        <div style={{ textAlign: 'center', marginBottom: '4rem', marginTop: '4rem' }}>
           <h2 className="section-title" style={{ fontSize: '2.5rem' }}>Neden Biz?</h2>
           <div style={{ width: '60px', height: '4px', background: 'var(--primary-color)', margin: '1rem auto', borderRadius: '2px' }}></div>
         </div>
 
-        <div className="grid-3 fade-in-up delay-100">
+        <div className="grid-3 fade-in-up delay-100 page-content3">
           <div className="card" style={{ padding: '2rem', textAlign: 'center', background: 'var(--bg-alt)' }}>
             <div style={{ width: '60px', height: '60px', background: 'var(--primary-color)', color: '#111827', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', fontSize: '1.5rem' }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>

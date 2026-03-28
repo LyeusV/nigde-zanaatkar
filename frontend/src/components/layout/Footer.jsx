@@ -69,11 +69,17 @@ function Footer() {
           gap: '1rem'
         }}>
           <div>© {new Date().getFullYear()} {siteName}. Tüm hakları saklıdır.</div>
+          <div>Created By <a href="https://lyeusv.com"><span style={{ color: 'var(--primary-color)' }}>LyeusV</span></a></div>
+
+
+
           <div style={{ display: 'flex', gap: '1.5rem' }}>
             <Link to="/hakkimizda">Gizlilik Politikası</Link>
             <Link to="/hakkimizda">Kullanım Şartları</Link>
           </div>
         </div>
+
+
       </div>
     </footer>
   );

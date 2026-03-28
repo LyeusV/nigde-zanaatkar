@@ -45,7 +45,7 @@ function Navbar() {
               playsInline
               aria-label="Niğde Zanaatkarlar Rehberi"
               style={{
-                height: '60px',
+                height: '50px',
                 width: 'auto',
                 borderRadius: '12px',
                 // boxShadow: '0 4px 15px rgba(0,0,0,0.1)',

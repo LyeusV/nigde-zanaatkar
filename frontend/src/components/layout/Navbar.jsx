@@ -36,7 +36,7 @@ function Navbar() {
           }}>
             {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span> */}
             {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span> */}
-            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span> */}
+            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarları Rehberi</span> */}
             <video
               src="/abc.webm"
               autoPlay

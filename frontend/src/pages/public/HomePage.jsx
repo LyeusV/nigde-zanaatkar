@@ -8,7 +8,7 @@ function HomePage() {
   return (
     <>
       <SEOHead title="Ana Sayfa" description={siteDescription} />
-      
+
       {/* Hero Section */}
       <section style={{
         padding: 'clamp(3rem, 10vw, 6rem) 1.5rem',
@@ -47,7 +47,7 @@ function HomePage() {
       </section>
 
       {/* Features Section */}
-      <section className="page-content container">
+      <section className="page-content3 container">
         <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
           <h2 className="section-title" style={{ fontSize: '2.5rem' }}>Neden Biz?</h2>
           <div style={{ width: '60px', height: '4px', background: 'var(--primary-color)', margin: '1rem auto', borderRadius: '2px' }}></div>
@@ -61,7 +61,7 @@ function HomePage() {
             <h3 style={{ marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>Kaliteli İşçilik</h3>
             <p style={{ color: 'var(--text-muted)' }}>Her bir zanaatkarımız kendi alanında yetkin ve güvenilir ustalardır.</p>
           </div>
-          
+
           <div className="card" style={{ padding: '2rem', textAlign: 'center', background: 'var(--bg-alt)' }}>
             <div style={{ width: '60px', height: '60px', background: 'var(--accent-color)', color: '#fff', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 1.5rem', fontSize: '1.5rem' }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -77,13 +77,16 @@ function HomePage() {
             <h3 style={{ marginBottom: '1rem', fontFamily: 'var(--font-heading)' }}>Yerel Destek</h3>
             <p style={{ color: 'var(--text-muted)' }}>Niğde'nin lokal ekonomisine katkıda bulunurken kaliteli hizmet alın.</p>
           </div>
+
+
+
         </div>
       </section>
 
       {/* CTA Section */}
-      <section style={{ 
-        padding: '5rem 1.5rem', 
-        textAlign: 'center', 
+      <section style={{
+        padding: '5rem 1.5rem',
+        textAlign: 'center',
         background: 'var(--navbar-bg)',
         borderTop: '1px solid var(--border-color)',
         borderBottom: '1px solid var(--border-color)'

@@ -225,6 +225,11 @@ button {
 }
 
 
+.page-content3 {
+  padding: 3rem 0;
+}
+
+
 .text-gradient {
   background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
   -webkit-background-clip: text;

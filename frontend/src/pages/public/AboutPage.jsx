@@ -6,7 +6,7 @@ function AboutPage() {
 
   return (
     <div style={{
-      backgroundImage: 'linear-gradient(rgba(var(--bg-rgb), 0.8), rgba(var(--bg-rgb), 0.8)), url(/about.png)',
+      backgroundImage: 'linear-gradient(rgba(var(--bg-rgb), 0.8), rgba(var(--bg-rgb), 0.8)), url(/wallpaper.jpeg)',
       backgroundSize: 'cover',
       backgroundPosition: 'center',
       backgroundAttachment: 'fixed',

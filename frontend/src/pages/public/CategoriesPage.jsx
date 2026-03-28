@@ -32,7 +32,7 @@ function CategoriesPage() {
   return (
     <>
       <SEOHead title="Zanaatkarlar" description="Niğde'deki zanaatkarları kategorilere göre keşfedin" />
-      <div className="container">
+      <div className="container" style={{ marginBottom:'3rem' }}>
         <h1 className="section-title" style={{ marginTop: '1rem' }}>Zanaatkarlar</h1>
         <p className="section-subtitle">Kategorilere göre zanaatkarları keşfedin ve profillerini inceleyin.</p>
 

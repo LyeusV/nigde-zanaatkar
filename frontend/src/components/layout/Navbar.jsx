@@ -19,10 +19,10 @@ function Navbar() {
         justifyContent: 'space-between',
         alignItems: 'center',
         height: '80px',
-        position: 'relative'
+        position: 'relative',
       }}>
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-start' }}>
-          <Link to="/" className="navbar-brand" style={{
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-start', textDecoration: 'none' }}>
+          <Link className="navbar-brand" style={{
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'start',
@@ -35,9 +35,9 @@ function Navbar() {
             lineHeight: '1.2',
           }}>
             {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>{siteName}</span> */}
-            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span> */}
-            {/* <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span> */}
-            <video
+            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Niğde</span>
+            <span className="text-gradient" style={{ whiteSpace: 'nowrap' }}>Zanaatkarlar Rehberi</span>
+            {/* <video
               src="/navbar-logo.mp4"
               autoPlay
               loop
@@ -49,11 +49,12 @@ function Navbar() {
                 width: 'auto',
                 borderRadius: '12px',
                 boxShadow: '0 4px 15px rgba(0,0,0,0.1)',
-                transition: 'transform 0.3s ease'
+                transition: 'transform 0.3s ease',
+                objectFit: 'contain'
               }}
               onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.05)'}
               onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
-            />
+            /> */}
           </Link>
         </div>
 

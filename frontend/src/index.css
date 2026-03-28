@@ -1,4 +1,4 @@
-﻿/* =============================================
+/* =============================================
    NiÃ„Å¸de Zanaatkarlar Rehberi - Global Styles
    Modern Aesthetic with Light & Dark Modes
    ============================================= */
@@ -143,11 +143,20 @@ button {
   list-style: inherit !important;
 }
 
+/* Force theme-compatible colors on elements with inline styles */
+.prose *, 
+.card-body *, 
+.jodit-wysiwyg * {
+  color: inherit !important;
+  background-color: transparent !important;
+}
+
+/* Re-allow specific background colors if needed (optional, but keep it clean) */
 .prose blockquote, .card-body blockquote, .jodit-wysiwyg blockquote {
   border-left: 4px solid var(--primary-color);
   padding: 1rem 1.5rem;
   margin: 1.5rem 0;
-  background: var(--bg-alt);
+  background: var(--bg-alt) !important;
   font-style: italic;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }

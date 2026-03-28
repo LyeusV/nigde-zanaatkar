@@ -110,9 +110,7 @@ function CraftsmanDetailPage() {
                   },
                   allowedStyles: {
                     '*': {
-                      // Allow everything Jodit might use for layout/bullets
-                      'color': [/^#(?:[0-9a-f]{3}){1,2}$/i, /rgb\(\d+,\s*\d+,\s*\d+\)/i, /hsl\(\d+,\s*\d+%,\s*\d+%\)/i],
-                      'background-color': [/^#(?:[0-9a-f]{3}){1,2}$/i, /rgb\(\d+,\s*\d+,\s*\d+\)/i, /hsl\(\d+,\s*\d+%,\s*\d+%\)/i],
+                      // Allow everything Jodit might use for layout/bullets except color/bg
                       'text-align': [/^left$/, /^right$/, /^center$/, /^justify$/],
                       'font-size': [/^\d+(?:px|em|rem|%)$/],
                       'padding-left': [/^\d+(?:px|em|rem|%)$/],

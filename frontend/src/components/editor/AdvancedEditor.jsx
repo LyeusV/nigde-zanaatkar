@@ -106,7 +106,6 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
         'outdent', 'indent', '|',
         'font',
         'fontsize',
-        'brush',
         'paragraph', '|',
         'image',
         'video',
@@ -137,9 +136,9 @@ const AdvancedEditor = ({ content, onUpdate, editable = true }) => {
         }
         .jodit-wysiwyg.prose {
           min-height: 500px;
-          background: #fff;
+          background: var(--bg-color);
           padding: 30px !important; /* Matches public preview */
-          color: #111827 !important;
+          color: var(--text-color) !important;
         }
         /* Ensure video wrappers are visible in the editor */
         .jodit-wysiwyg iframe, .jodit-wysiwyg .jodit_video_wrapper {
